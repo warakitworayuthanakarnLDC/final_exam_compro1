@@ -30,7 +30,11 @@ class ParcelDesk:
     def __str__(self):
         return
     def __len__(self):
-        return
+        pending=0
+        for i in self.db:
+            if i.collected == False:
+                pending+=1
+        return pending
 
     def register(self,id,owner):
         self.db.append({"ID":id,"Owner":owner})
@@ -50,8 +54,8 @@ class ParcelDesk:
         for i in self.db:
             if i["Owner"] == owner and i["id"] == id:
                 i.mark_collected
-
-
-
+        
     def history(self):
         pass
+
+
