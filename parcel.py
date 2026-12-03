@@ -18,7 +18,7 @@ class Parcel:
     'PK-10 | Mali | pending'
     """
 
-    def __init__(self, tracking_id: str, owner: str):
+    def __init__(self, tracking_id, owner):
         """Strip surrounding whitespace; reject empty/non-string values.
 
         Raise ValueError if either input is not a nonempty string
@@ -34,8 +34,17 @@ class Parcel:
         ValueError: tracking_id and owner must be nonempty strings
         """
         # TODO: validate inputs; initialize _tracking_id, _owner, _collected.
-        raise NotImplementedError('TODO: Parcel.__init__')
+        if owner == "":
+            raise ValueError('tracking_id and owner must be nonempty strings')
+        else:
+            self._owner=owner.strip()
+        if tracking_id == "":
+            raise ValueError('tracking_id and owner must be nonempty strings')
+        else:
+            self._tracking_id=tracking_id.strip()
 
+        self._collected=False
+        
     @property
     def tracking_id(self) -> str:
         """Read-only normalized tracking ID.
@@ -44,7 +53,7 @@ class Parcel:
         'PK-2'
         """
         # TODO
-        raise NotImplementedError('TODO: Parcel.tracking_id')
+        return(self._tracking_id)
 
     @property
     def owner(self) -> str:
@@ -54,7 +63,7 @@ class Parcel:
         'Nok'
         """
         # TODO
-        raise NotImplementedError('TODO: Parcel.owner')
+        return self._owner
 
     @property
     def collected(self) -> bool:
@@ -68,7 +77,8 @@ class Parcel:
         True
         """
         # TODO
-        raise NotImplementedError('TODO: Parcel.collected')
+        return self._collected
+    
 
     def mark_collected(self) -> None:
         """Change pending to collected; reject a second collection.
@@ -83,7 +93,11 @@ class Parcel:
         ValueError: parcel already collected
         """
         # TODO
-        raise NotImplementedError('TODO: Parcel.mark_collected')
+        if self._collected == True:
+            raise ValueError("parcel already collected")
+        else:
+            self._collected=True
+
 
     def __str__(self) -> str:
         """Friendly display: '<id> | <owner> | pending/collected'.
@@ -94,6 +108,18 @@ class Parcel:
         >>> p.mark_collected()
         >>> str(p)
         'PK-2 | Nok | collected'
-        """
+        """       
         # TODO
-        raise NotImplementedError('TODO: Parcel.__str__')
+
+        if self._collected == True:
+            status="collected"
+        else:
+            status="pending"
+        to_return=(f"{self._tracking_id} | {self._owner} | {status}")
+        return to_return
+
+
+
+##################################################
+#DELETE LATER. TEST ONLY
+
