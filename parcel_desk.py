@@ -25,7 +25,6 @@ structures, validation, and helper methods.  Do not edit test_system.py.
 class ParcelDesk:
     def __init__(self,):
         self.db=[]
-        self.
         pass
 
     def __str__(self):
@@ -35,13 +34,24 @@ class ParcelDesk:
 
     def register(self,id,owner):
         self.db.append({"ID":id,"Owner":owner})
-        pass
+
+
     def find(self,id):
-        for i in 
-        pass
+        for i in self.db:
+            if i["ID"] == id:
+                return i
     def pending_for(self,owner):
-        pass
+        pendinglist=[]
+        for i in self.db:
+            if i["Owner"] == owner:
+                pendinglist.append(i)
+
     def pickup(self,id,owner):
-        pass
+        for i in self.db:
+            if i["Owner"] == owner and i["id"] == id:
+                i.mark_collected
+
+
+
     def history(self):
         pass
